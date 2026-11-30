@@ -1,81 +1,401 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <title>My Website</title>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <link
-    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-    rel="stylesheet"
-  >
+    <title>Get Started Checklist</title>
+
+    <!-- Bootstrap link to formating the page, Yaya!-->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!--this changes the over all look but I cant figuer our how to make the buttons diffrent colors T-T--> 
+
 </head>
 
 <body>
 
-  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-
+<!-- NAVBAR(i think thats the name for navigation purposes) -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
     <div class="container-fluid">
 
-      <!-- Logo -->
-      <a class="navbar-brand" href="#">SC Hub</a>
+        <a class="navbar-brand" href="#">SC Hub</a>
 
-      <!-- Mobile Hamburger Button -->
-      <button
-        class="navbar-toggler"
-        type="button"
-        data-bs-toggle="collapse"
-        data-bs-target="#navbarMenu"
-      >
-        <span class="navbar-toggler-icon"></span>
-      </button>
+        <button class="navbar-toggler" type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarMenu">
 
-      <div class="collapse navbar-collapse" id="navbarMenu">
+            <span class="navbar-toggler-icon"></span>
 
-        <ul class="navbar-nav ms-auto">
+        </button>
 
-          <li class="nav-item">
-            <a class="nav-link active" href="homePAGE.html">Home</a>
-          </li>
+        <div class="collapse navbar-collapse" id="navbarMenu">
 
-          <li class="nav-item">
-            <a class="nav-link" href="resourcesPAGE.html">Resources</a>
-          </li>
+            <ul class="navbar-nav ms-auto">
 
-          <li class="nav-item">
-            <a class="nav-link" href="classInfoPAGE.html">Class Info</a>
-          </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="homePAGE.html">Home</a>
+                </li>
 
-          <li class="nav-item">
-            <a class="nav-link" href="2ndPAGE.html">Getstart Checklist</a>
-          </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="resourcesPAGE.html">Resources</a>
+                </li>
 
-        </ul>
+                <li class="nav-item">
+                    <a class="nav-link" href="classInfoPAGE.html">Class Info</a>
+                </li>
 
-      </div>
+                <li class="nav-item">
+                    <a class="nav-link active" href="2ndPAGE.html">Getstart Checklist</a>
+                </li>
+
+            </ul>
+
+        </div>
     </div>
-  </nav>
+</nav>
 
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-<head>
-    <title>Wellcome to the Getstart Checklist</title>
-</head>
-<body>
-    <h1>Welcome to the Getstart Checklist</h1>
-    <p>The purpus of this page is to provide a getstart checklist for users to ensure they cover all necessary steps to set up their computers before beginning their journey. So that they are well-prepared and ready to start class.</p>
- <h2>To start off what computer system will you be using?</h2>
-<button on click="TakeToNext">Mac</button>
-<button on click="TakeToNext">Windows</button>
 
+<!-- main contents I hope this works-->
+
+    <h1>Welcome to the Get Started Checklist!</h1>
+
+    <p>
+        The purpose of this page is to provide a checklist
+        for users to ensure they cover all necessary steps
+        to set up their computers before beginning their journey.
+    </p>
+
+    <div id="systemSelection">
+
+        <h2>What computer system will you be using?</h2>
+
+        <button class="btn btn-primary"
+            onclick="TakeToNext('Mac')">
+            Mac
+        </button>
+
+        <button class="btn btn-success"
+            onclick="TakeToNext('Windows')">
+            Windows
+        </button>
+
+    </div>
+
+
+    <!-- CHECKLIST SECTION! -->
+    <div id="checklist" style="display: none;">
+
+        <h2 id="systemTitle"></h2>
+
+        <h4 id="stepTitle"></h4>
+
+        <p id="stepInstructions"></p>
+
+        <p id="stepCounter"></p>
+   
+        <button class="btn btn-primary"
+            onclick="NextStep()"
+            id="nextButton">
+
+            Next Step
+
+        </button>
+
+    </div>
+
+
+    <!-- COMPLETION SECTION!-->
+    <div id="finished" style="display: none;">
+
+        <h2>Congratulations!</h2>
+
+        <p>
+            You have completed the computer setup checklist.
+            You are ready to begin your computer science journey!
+        </p>
+
+        <button class="btn btn-secondary"
+            onclick="location.reload()">
+
+            Start Again
+
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- set up steps for the checklist -->
+<script>
+
+// Remember which system the user selected
+let selectedSystem = "";
+
+// Remember which instruction the user is on
+let currentStep = 0;
+
+
+// MAC INSTRUCTIONS
+let macSteps = [
+
+    {
+        title: "Step 1:Web Browser",
+        instructions: "Make sure you have a web browser installed, such as Google Chrome or Firefox."
+    },
+
+    {
+        title: "Step 2: Folder structure",
+        instructions: "Error, images from folders still not working."
+    },
+
+    {
+        title: "Step 3: Folder Paths & Files",
+        instructions: `Go on your toolbar, path bar and status bar.
+        <ul>
+            <li>1. Go to the finder and click view menu</li>
+            <li>2. If any say show click them to turn on</li>
+            <li>Now you can see the paths to the folders and files on your Mac.</li>
+        </ul>`
+    },
+
+    {
+        title: "Step 4: Zip Files",
+       instructions: `A ZIP file is a compressed folder that contains one or more files.<br>
+        <p>Think of it like a packed suitcase—you must unpack it before using what’s inside.</p><br>
+        <p>Why software comes as ZIP files</p>
+        <ul>
+            <li>Makes download sizes smaller</li>
+            <li>Groups multiple files into one package</li>
+            <li>Works on all operating systems</li>
+        </ul>
+        <p>Trying to run programs from inside the ZIP without extracting causes missing file errors.</p>
+        <p>How to open a ZIP file</p>
+        <ul>
+            <li>Double-click the ZIP file</li>
+            <li>macOS will automatically extract the contents of the ZIP file.</li>
+        </ul>`
+    },
+
+    {
+        title: "Step 5: Mac DMG Files",
+        instructions: `A DMG file is a macOS Disk Image—a virtual “disk” that opens on the desktop.
+        <p>Think of it as a temporary virtual USB drive that contains an app.</p>
+        <p>How DMG installation works</p>
+        <ul>
+            <li>Double-click the .dmg</li>
+            <li>It opens a window that usually shows the app on the left and the Applications folder on the right</li>
+            <li>Drag the app → Applications</li>
+            <li>Eject the DMG (like removing a USB drive)</li>
+            <li>Move or delete the DMG file from Downloads</li>
+        </ul>
+        <p>Why apps use DMG files</p>
+        <ul>
+            <li>Makes it easy for users to drag the app into Applications</li>
+            <li>Keeps the installer simple (no setup wizard)</li>
+        </ul>`
+    },
+
+    {
+        title: "Step 6: Add to toolbar",
+        instructions: `After you install software you can add easy access to opening it by adding it to your desktop toolbar. This way even if you close the app it will stay in the toolbar.
+        <p> After you open the software you instaled</p>
+        <ul>
+            <li>Right click the icon in the toolbar</li>
+            <li>click options</li>
+            <li>select "Keep in Dock"</li>
+        </ul>`
+    },
+
+    {
+        title: "Step 7: Github setup",
+        instructions: "Error: Github setup instructions not available at this time."
+    },
+
+    {
+        title: "Step 8: Install Visual Studio Code",
+        instructions: "Error: Visual Studio Code setup instructions not available at this time."
+    }
+];
+
+
+// WINDOWS INSTRUCTIONS
+let windowsSteps = [
+
+    {
+        title: "Step 1: Web Browser",
+        instructions: "Make sure you have a web browser installed, such as Google Chrome or Firefox."
+    },
+
+    {
+        title: "Step 2: Folder Structure",
+        instructions: `Eventuallt you will navigate your computer using command line in the future, for now it's good to understand where to find your files and what they do.<br>
+        <img src="https://cdn.shopify.com/s/files/1/0560/4789/4710/t/20/assets/how_to_find_c_drive_on_windows_11-ThUlwz.True?v=1709240403" alt="C: drive">
+        <p>This image is of your C: drive. Think of it as the main storage area for your files.</p>
+        <img src="c:\Users\kings\OneDrive\Pictures\Screenshots 1\Screenshot 2026-10-26 170800.png" alt="Screenshot">
+        <p>This is how to find all your systems programs, and user files.</p>`
+    },
+
+    {
+        title: "Step 3: Folder Paths and Files",
+        instructions: `Follow the directions in the links provided.<br>
+        <a href="https://www.wikihow.com/Show-the-Taskbar-in-Windows-10">How to always show the taskbar in Windows 10 & 11</a><br>
+        <a href="https://www.elevenforum.com/t/turn-on-or-off-display-full-path-in-title-bar-of-file-explorer-in-windows-11.3585/">Turn on or off display full path in title bar of file explorer in Windows 11</a><br>
+        <a href="https://www.intowindows.com/how-to-show-hidden-files-and-folders-in-windows-10-111/">How to show hidden files and folders in Windows</a><br>
+        <a href="https://www.howtogeek.com/205086/beginner-how-to-make-windows-show-file-extensions/">How to make Windows show file extensions</a>`
+    },
+
+    {
+        title: "Step 4: Zip Files",
+        instructions: `A ZIP file is a compressed folder that contains one or more files.<br>
+        <p>Think of it like a packed suitcase—you must unpack it before using what’s inside.</p><br>
+        <p>Why software comes as ZIP files</p>
+        <ul>
+            <li>Makes download sizes smaller</li>
+            <li>Groups multiple files into one package</li>
+            <li>Works on all operating systems</li>
+        </ul>
+        <p>Trying to run programs from inside the ZIP without extracting causes missing file errors.</p>
+        <p>How to open a ZIP file</p>
+        <ul>
+            <li>Right-click the ZIP file</li>
+            <li>Select "Extract All"</li>
+            <li>Choose the destination folder</li>
+            <li>Click "Extract"</li>
+        </ul>`
+    },
+
+    {
+        title: "Step 5: exe Files",
+        instructions: `An EXE (executable) is a program you run directly on Windows.<br>
+        <p>Think of it like a “Start Installation” button packaged as a file.</p><br>
+     <p>What EXE files do</p>
+    <ul>
+        <li>Install software (most common)</li>
+        <li>Run applications</li>
+        <li>Launch setup wizards</li>
+    </ul>
+<p>How to use an EXE file (safe version)</p>
+    <ul>
+        <li>Download the EXE</li>
+        <li>Locate it in Downloads</li>
+        <li>Double-click</li>
+        <li>Follow the setup steps (Next → Next → Finish)</li>
+    </ul>
+
+        <p>Important safety rule: Only run EXE files from trusted sources (e.g., GitHub Desktop, Eclipse.org, Oracle, Adoptium).</p>`
+    },
+
+    {
+        title: "Step 6: Add to toolbar",
+        instructions: "Heres some quick essey steps."
+    },
+
+    {
+        title: "Step 7: Github setup",
+        instructions: "Error I Still need to complete this step."
+    },
+
+    {
+        title: "Step 8: Install Visual Studio Code",
+        instructions: "Error I Still need to complete this step."
+    }
+];
+
+
+// FUNCTION TO SELECT THE OPERATING SYSTEM
+function TakeToNext(system) {
+
+    selectedSystem = system;
+
+    // Hide the system selection
+    document.getElementById("systemSelection").style.display = "none";
+
+    // Show the checklist
+    document.getElementById("checklist").style.display = "block";
+
+    // Change the heading
+    document.getElementById("systemTitle").innerHTML =
+        system + " Setup Checklist";
+
+    // Start the first instruction
+    currentStep = 0;
+
+    ShowStep();
+
+}
+
+
+// FUNCTION TO DISPLAY THE CURRENT INSTRUCTION
+function ShowStep() {
+
+    let steps;
+
+    // Decide which instructions to display
+    if (selectedSystem === "Mac") {
+
+        steps = macSteps;
+
+    } else {
+
+        steps = windowsSteps;
+
+    }
+
+    // Display the instruction
+    document.getElementById("stepTitle").innerHTML =
+        steps[currentStep].title;
+
+    document.getElementById("stepInstructions").innerHTML =
+        steps[currentStep].instructions;
+
+    // Display the current progress
+    document.getElementById("stepCounter").innerHTML =
+        "Step " + (currentStep + 1) + " of " + steps.length;
+
+}
+
+
+// FUNCTION TO MOVE TO THE NEXT STEP
+function NextStep() {
+
+    let steps;
+
+    if (selectedSystem === "Mac") {
+
+        steps = macSteps;
+
+    } else {
+
+        steps = windowsSteps;
+
+    }
+
+    // Move to the next instruction
+    currentStep++;
+
+    // Check if the checklist is finished
+    if (currentStep < steps.length) {
+
+        ShowStep();
+
+    } else {
+
+        // Hide checklist and show completion message
+        document.getElementById("checklist").style.display = "none";
+
+        document.getElementById("finished").style.display = "block";
+
+    }
+
+}
+
+</script>
+
+
+<!-- BOOTSTRAP JAVASCRIPT -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
 </body>
-<head>
-  <title>Bootstrap Example</title>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
-<!--this is just the dark theme push to the bottom-->
-</head>
 </html>
