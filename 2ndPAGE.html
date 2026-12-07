@@ -133,7 +133,7 @@
 // Remember which system the user selected
 let selectedSystem = "";
 
-// Remember which instruction the user is on
+// Remember which step the user is on
 let currentStep = 0;
 
 
@@ -309,17 +309,10 @@ function TakeToNext(system) {
 
     selectedSystem = system;
 
-    // Hide the system selection
     document.getElementById("systemSelection").style.display = "none";
-
-    // Show the checklist
     document.getElementById("checklist").style.display = "block";
-
-    // Change the heading
     document.getElementById("systemTitle").innerHTML =
-        system + " Setup Checklist";
 
-    // Start the first instruction
     currentStep = 0;
 
     ShowStep();
@@ -332,7 +325,6 @@ function ShowStep() {
 
     let steps;
 
-    // Decide which instructions to display
     if (selectedSystem === "Mac") {
 
         steps = macSteps;
@@ -343,7 +335,6 @@ function ShowStep() {
 
     }
 
-    // Display the instruction
     document.getElementById("stepTitle").innerHTML =
         steps[currentStep].title;
 
@@ -372,17 +363,14 @@ function NextStep() {
 
     }
 
-    // Move to the next instruction
     currentStep++;
 
-    // Check if the checklist is finished
     if (currentStep < steps.length) {
 
         ShowStep();
 
     } else {
 
-        // Hide checklist and show completion message
         document.getElementById("checklist").style.display = "none";
 
         document.getElementById("finished").style.display = "block";
